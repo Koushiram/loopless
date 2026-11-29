@@ -1,36 +1,71 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+<div align="center">
+  <img src="public/logo.png" alt="LoopLess Logo" width="140" />
+  <h1>LoopLess</h1>
+  <p><strong>AI-Powered Social Expense Splitting & Global Debt Simplification</strong></p>
+  <p>
+    <a href="https://loopless-snowy.vercel.app"><strong>Open Live App »</strong></a>
+  </p>
+</div>
 
-## Getting Started
+---
 
-First, run the development server:
+## Overview
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+**LoopLess** eliminates the friction and circular IOUs of shared expenses. Built for roommates, travelers, and friend groups, LoopLess combines AI receipt scanning, natural-voice expense entry, real-time multi-currency conversion, and automated debt simplification into a fast, installable web application.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Key Features
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### AI-Powered Expense Entry
+- **AI Receipt Scanner (`/api/scan-receipt`)**: Snap or upload a receipt to automatically extract merchant details, line items, taxes, and totals using Google Gemini.
+- **Speak-to-Split (`/api/speak-to-split`)**: Log shared expenses naturally with voice or plain text (e.g., *"Split $84 for dinner with Alex and Sam"*), automatically parsing participants, amounts, and split ratios.
 
-## Learn More
+### Smart Group & Friend Balances
+- **Global Debt Simplification (`/api/global-debts`)**: Minimizes the number of transactions needed to settle up across friends and groups—breaking circular debt loops.
+- **Groups & Friends Management**: Create dedicated expense groups (`/dashboard/groups`), track 1-on-1 friend balances (`/dashboard/friends`), and monitor a real-time chronological ledger (`/dashboard/activity`).
+- **Multi-Currency & Live FX Rates (`/api/fx-rates`)**: Log expenses in any currency with live exchange-rate conversion for international trips.
 
-To learn more about Next.js, take a look at the following resources:
+### Financial Insights & Automated Nudges
+- **Dashboard & Category Spend Analytics (`/api/dashboard-insights`, `/api/category-spend`)**: Visual breakdowns of monthly spending habits, top categories, and net owed/owing balances.
+- **Automated Settlement Reminders (`/api/settlements-reminders`)**: Send timely email nudges via Resend for pending balances.
+- **Spend Digests & Notifications (`/api/spend-digest`, `/api/notifications`)**: Receive periodic spending summaries and in-app activity updates.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Security & Mobile PWA Experience
+- **Verified Authentication**: Secure sign-up, login, and email verification powered by Supabase Auth (`/login`, `/signup`, `/verify`).
+- **Installable Mobile App (PWA)**: Configured with a Web App Manifest and custom mobile icons so users can add LoopLess directly to their iOS or Android Home Screen.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+---
 
-## Deploy on Vercel
+## Tech Stack
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- **Framework**: Next.js (App Router, React, TypeScript)
+- **Styling**: Tailwind CSS
+- **Database & Auth**: Supabase (PostgreSQL, Row-Level Security, Auth)
+- **AI Engine**: Google Gemini API (Receipt OCR & Natural Language Parsing)
+- **Transactional Email**: Resend
+- **Hosting & CI/CD**: Vercel
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+
+## Architecture
+
+```text
+src/app/
+├── (auth)/                    # Login, signup, and verification flows
+├── auth/callback/             # OAuth & magic-link callback handler
+├── dashboard/
+│   ├── activity/              # Unified expense & settlement feed
+│   ├── friends/               # 1-on-1 friend balances & history
+│   ├── groups/                # Shared group ledgers & member splits
+│   └── settings/              # User profile & preferences
+└── api/
+    ├── scan-receipt/          # Gemini Vision receipt extraction
+    ├── speak-to-split/        # Natural language / voice expense parser
+    ├── global-debts/          # Debt graph simplification engine
+    ├── fx-rates/              # Live currency exchange rates
+    ├── category-spend/        # Category-level expense aggregation
+    ├── dashboard-insights/    # AI spending insights
+    ├── spend-digest/          # Scheduled email summaries
+    ├── settlements-reminders/ # Automated payment reminders
+    └── notifications/           # In-app notification feed
